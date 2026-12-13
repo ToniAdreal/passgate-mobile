@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PassGate Mobile — Approval-Gated Payments on Seeker</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0b1220;color:#e8eef7;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:48px 24px}h1{font-size:2.2rem;margin:0 0 8px}.tag{color:#7dd3fc;font-weight:600}
+h2{margin-top:40px;border-bottom:1px solid #22304d;padding-bottom:6px}table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #22304d;padding:8px 10px;text-align:left}.card{background:#111a2e;border:1px solid #22304d;border-radius:12px;padding:16px 20px;margin:12px 0}
+a{color:#7dd3fc}small{color:#9db2d0}</style></head><body><div class="wrap">
+<p class="tag">Solana Mobile Builder Grants — Pitch</p>
+<h1>PassGate Mobile</h1>
+<p><strong>Approval-gated payments on Seeker.</strong> Large or team payments on mobile lack an approval step: whoever holds the phone can send. PassGate Mobile adds a propose → approve → release escrow flow where approvers sign on-device through Mobile Wallet Adapter with Seed Vault-protected keys, funds release at threshold, and timeouts refund automatically. Every action emits an auditable receipt.</p>
+
+<h2>Problem</h2>
+<p>Mobile wallets optimize for speed, not control. Teams, families, and small treasuries need spending limits, allowlists, and multi-person approval before money moves, with proof of who approved what. Today that control lives in desktop multisig dashboards, not on the phone where payments start.</p>
+
+<h2>Solution</h2>
+<div class="card"><strong>Propose:</strong> payer creates a payment proposal with amount, recipient allowlist, and approval threshold.</div>
+<div class="card"><strong>Approve:</strong> approvers receive the proposal and sign approve / hold / deny via Mobile Wallet Adapter, keys protected by Seed Vault on Seeker.</div>
+<div class="card"><strong>Release:</strong> a Solana escrow program releases funds at threshold, refunds on timeout, and records a signed receipt per decision.</div>
+
+<h2>Why Solana Mobile</h2>
+<p>Real-time payments need mobile-native signing. Seed Vault gives hardware-backed key custody that desktop flows cannot match, and the Seeker dApp Store puts approval-gated payments in front of 100K+ power users. PassGate Mobile is built mobile-first for Android with core Solana Mobile Stack integration (MWA + Seed Vault).</p>
+
+<h2>Milestones</h2>
+<table><tr><th>Milestone</th><th>Duration</th><th>Deliverable</th><th>Acceptance</th></tr>
+<tr><td>M1 — Android skeleton + MWA flow</td><td>2 weeks</td><td>Android app with MWA connect, proposal creation, approve/hold/deny screens</td><td>Public repo, demo video of full propose→approve flow on emulator + device</td></tr>
+<tr><td>M2 — Escrow program + receipts</td><td>3 weeks</td><td>Solana program: threshold release, timeout refund, per-decision receipt events; test suite</td><td>Deployed devnet program ID, passing tests published in repo</td></tr>
+<tr><td>M3 — dApp Store launch prep</td><td>2 weeks</td><td>Store listing assets, public beta, usage metrics instrumentation</td><td>Submitted to Solana dApp Store, beta feedback log published</td></tr></table>
+
+<h2>Budget (requested: $10,000–$20,000)</h2>
+<table><tr><th>Item</th><th>Use</th></tr>
+<tr><td>M1 development</td><td>Android + MWA integration engineering time</td></tr>
+<tr><td>M2 development</td><td>Escrow program, receipt events, test coverage</td></tr>
+<tr><td>M3 launch</td><td>Store prep, beta operations, documentation</td></tr>
+<tr><td>Testing &amp; devices</td><td>Seeker device testing, cloud CI</td></tr>
+<tr><td>Security reserve</td><td>Independent review of escrow program before mainnet beta</td></tr></table>
+
+<h2>Team &amp; track record</h2>
+<p>Toni Adreal (GitHub: <a href="https://github.com/ToniAdreal">ToniAdreal</a>) builds payment-control tooling: VerifyGate (replayable verification loops for coding agents), LedgerPilot (payment operations with 1,181 passing tests), and escrow state-machine designs reused here. All code will be open source under MIT with a public repository from M1.</p>
+
+<h2>Open source commitment</h2>
+<p>MIT-licensed public repo, public milestone reports, and reusable MWA approval-flow components for other Seeker dApps.</p>
+<p><small>Contact: toniadreal11@gmail.com · Telegram @Toni_Adreal · X @toniadreal_lab</small></p>
+</div></body></html>
